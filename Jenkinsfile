@@ -20,7 +20,7 @@ pipeline {
                 '''
             }
         }
-        stage ('Test') {
+        stage('Test') {
             sh '''
                 echo test stage
             '''
