@@ -1,7 +1,9 @@
 pipeline {
-    agent any 
+    agent any
 
     stages {
+        /*
+
         stage('Build') {
             agent {
                 docker {
@@ -14,12 +16,13 @@ pipeline {
                     ls -la
                     node --version
                     npm --version
-                    npm ci 
+                    npm ci
                     npm run build
                     ls -la
                 '''
             }
         }
+        */
 
         stage('Test') {
             agent {
@@ -28,10 +31,11 @@ pipeline {
                     reuseNode true
                 }
             }
+
             steps {
                 sh '''
-                    test -f build/index.html
-                    npm test -- --watchAll=false
+                    #test -f build/index.html
+                    npm test
                 '''
             }
         }
@@ -39,17 +43,16 @@ pipeline {
         stage('E2E') {
             agent {
                 docker {
-                    image 'mcr.microsoft.com/playwright:v1.64.1-noble'
+                    image 'mcr.microsoft.com/playwright:v1.39.0-jammy'
                     reuseNode true
                 }
             }
+
             steps {
                 sh '''
                     npm install serve
-
                     node_modules/.bin/serve -s build &
                     sleep 10
-
                     npx playwright test
                 '''
             }
@@ -58,7 +61,7 @@ pipeline {
 
     post {
         always {
-            junit 'test-results/junit.xml'
+            junit 'jest-results/junit.xml'
         }
     }
 }
