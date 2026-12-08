@@ -1,3 +1,4 @@
+```groovy
 pipeline {
     agent any 
 
@@ -31,7 +32,7 @@ pipeline {
             steps {
                 sh '''
                     test -f build/index.html
-                    npm test
+                    npm test -- --watchAll=false
                 '''
             }
         }
@@ -46,8 +47,10 @@ pipeline {
             steps {
                 sh '''
                     npm install serve
+
                     node_modules/.bin/serve -s build &
                     sleep 10
+
                     npx playwright test
                 '''
             }
@@ -60,3 +63,4 @@ pipeline {
         }
     }
 }
+```
