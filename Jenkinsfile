@@ -103,7 +103,7 @@ pipeline {
             }
 
             environment {
-                CI_ENVIRONMENT_URL = 'https://6b190bd14e6a9476d05a07ef--deft-smakager-7a6245.netlify.app/'
+                CI_ENVIRONMENT_URL = 'https://6b190bd14e6a9476d05a07ef--deft-smakager-7a6245.netlify.app'
             }
 
             steps {
