@@ -78,7 +78,7 @@ pipeline {
         stage('Deploy Staging') {
             agent {
                 docker {
-                    image 'mcr.microsoft.com/playwright:v1.39.0-jammy'
+                    image 'mcr.microsoft.com/playwright:v1.64.1-noble'
                     reuseNode true
                 }
             }
@@ -89,6 +89,7 @@ pipeline {
 
             steps {
                 sh '''
+                    node --version
                     npm install netlify-cli node-jq
                     node_modules/.bin/netlify --version
                     echo "Deploying to staging. Site ID: $NETLIFY_SITE_ID"
@@ -115,7 +116,7 @@ pipeline {
         stage('Deploy Prod') {
             agent {
                 docker {
-                    image 'mcr.microsoft.com/playwright:v1.39.0-jammy'
+                    image 'mcr.microsoft.com/playwright:v1.64.1-noble'
                     reuseNode true
                 }
             }
