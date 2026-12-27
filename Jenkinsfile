@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        NETLIFY_SITE_ID = '533f9912-1659-4ca2-9db9-d97548d69097'
+        NETLIFY_SITE_ID = '00102ee7-ca1e-4ad5-8a86-f8d4347e6f15'
         NETLIFY_AUTH_TOKEN = credentials('netlify-token')
         REACT_APP_VERSION = "1.2.$BUILD_ID"
     }
@@ -135,7 +135,7 @@ pipeline {
             }
 
             environment {
-                CI_ENVIRONMENT_URL = 'https://deft-smakager-7a6245.netlify.app'
+                CI_ENVIRONMENT_URL = 'https://learn-jenkins-app-z82u.netlify.app'
             }
 
             steps {
