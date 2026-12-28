@@ -1,5 +1,2 @@
-FROM mcr.microsoft.com/playwright:v1.64.1-noble
-
-WORKDIR /app
-
-RUN npm install -g netlify-cli node-jq serve
+FROM nginx:1.28-alpine
+COPY build /usr/share/nginx/html
